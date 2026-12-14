@@ -22,7 +22,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Build Gatsby Site
+      - name: Build Site
         run: npm run build
         env:
           CONTENTFUL_SPACEID: ${{ secrets.CONTENTFUL_SPACE_ID }}
@@ -40,7 +40,9 @@ jobs:
             OUTPUT=$(netlify deploy --dir=public --prod --json)
           else
             echo "Deploying Pull Request Preview..."
-            OUTPUT=$(netlify deploy --dir=public --json)
+            PR_NUMBER=${{ github.event.pull_request.number }}
+            ALIAS="deploy_preview_".$PR_NUMBER
+            OUTPUT=$(netlify deploy --dir=public --json --alias $ALIAS)
           fi
           
           # Extract the deploy URL from the JSON output for the next step
