@@ -41,7 +41,7 @@ jobs:
           else
             echo "Deploying Pull Request Preview..."
             PR_NUMBER=${{ github.event.pull_request.number }}
-            ALIAS="deploy_preview_".$PR_NUMBER
+            ALIAS="pr_preview_".$PR_NUMBER
             OUTPUT=$(netlify deploy --dir=public --json --alias $ALIAS)
           fi
           
